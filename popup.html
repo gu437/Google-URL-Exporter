@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Google URL Exporter</h2>
+    
+    <!-- 激活词配置区域 -->
+    <div class="section">
+      <div class="section-title">激活规则配置</div>
+      <label for="keywords">激活关键词/正则 (逗号分隔，留空匹配所有)：</label>
+      <textarea id="keywords" rows="2" placeholder="例如: pdf, github, /\bcode\b/i"></textarea>
+      <button id="save-config" class="btn secondary-btn">保存配置</button>
+    </div>
+
+    <!-- 状态和控制区域 -->
+    <div class="section actions-section">
+      <div id="status-message" class="status-info">请在谷歌搜索页面中使用本扩展...</div>
+      
+      <div id="control-panel" class="hidden">
+        <div class="result-count">
+          检测到当前页 <span id="url-count">0</span> 个 URL 链接
+        </div>
+
+        <!-- 多页抓取配置 -->
+        <div class="page-config-section">
+          <div class="input-inline-group">
+            <label for="max-pages">导出页数限制：</label>
+            <div class="page-input-wrapper">
+              <input type="number" id="max-pages" min="1" max="100" value="5">
+              <span class="input-suffix">页</span>
+            </div>
+          </div>
+          <div class="tip-text">提示：多页导出将自动翻页，在完成页数或到底后自动触发下载。</div>
+        </div>
+        
+        <div class="format-select">
+          <label>选择导出格式：</label>
+          <div class="radio-group">
+            <label><input type="radio" name="export-format" value="txt" checked> TXT</label>
+            <label><input type="radio" name="export-format" value="csv"> CSV</label>
+            <label><input type="radio" name="export-format" value="json"> JSON</label>
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button id="export-btn" class="btn primary-btn">导出当前页</button>
+          <button id="export-all-btn" class="btn success-btn">多页深度导出</button>
+        </div>
+        <button id="stop-export-btn" class="btn danger-btn hidden">停止多页抓取</button>
+      </div>
+    </div>
+
+    <!-- 进度和结果提示 -->
+    <div id="progress-container" class="section hidden">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="progress-text">正在准备导出...</div>
+    </div>
+
+    <!-- 简易的提示框 -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
